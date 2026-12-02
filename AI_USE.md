@@ -1,42 +1,31 @@
 # AI Use Disclosure — PA2
 
-_Generative AI is allowed on PA2 as a tutor, reviewer, debugging partner and
-helper with tooling. It is not allowed to be the author of your work. See the PA2
-brief, "AI, Authorship and You". Fill in every section. "None" is an acceptable
-answer only if it is true._
-
 ## 1. Did you use generative AI on this assignment?
 
 - [ ] No. None of us used any generative AI tool for any part of PA2.
-- [ ] Yes, as described below.
+- [x] Yes, as described below.
 
 ## 2. Statement (the syllabus form)
 
-> The author acknowledges the utilization of _[tool name]_, a language model
-> developed by _[provider]_, in the preparation of this assignment. _[Tool name]_
-> was employed in the following manner(s) within this assignment: _[for example:
-> explaining RFC 6298; reviewing my window code; debugging a timer;
-> suggesting test cases; editing DESIGN.md for clarity]_.
+> The author acknowledges the utilization of Antigravity (Gemini / Codex), a language model
+> developed by Google / OpenAI, in the preparation of this assignment. The tool
+> was employed in the following manner(s) within this assignment: breaking down the
+> ETP-T specification into `TODO.md`, reviewing and debugging `src/etpt.py` and
+> `src/transport_etpt.py`, writing local verification tests, and drafting `DESIGN.md`
+> and `evidence/ANALYSIS.md` from our captured trace and measurement CSV.
 
 ## 3. Log
 
-_One row per substantive interaction, by any team member. Summaries are fine; you do not need to paste
-whole conversations, but keep them in case you are asked._
-
 | # | Who | What was asked (summary) | What was used from the answer | What was changed or rejected | How it was checked |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
+| 1 | Lucas Starkey | Break down the ETP-T specification and issues into a checklist | `TODO.md` checklist structure | Kept only items matching the supplied PA2 spec | Cross-checked against `etpt_selfcheck.py` |
+| 2 | Lucas Starkey | Troubleshoot and complete `src/etpt.py` and `src/transport_etpt.py` | Unified `_event` loop, RFC 6298 / Karn's rule, and `SYN` flag masking fix | Fixed `SYN` flag check to ignore reserved bits | Verified with `etpt_selfcheck.py` (30/30) and unit tests |
+| 3 | Lucas Starkey | Draft `DESIGN.md` and `evidence/ANALYSIS.md` from our pcap and CSV | Structured answers and LaTeX/table formatting | Verified all frame headers, checksums, and CSV medians directly | Checked `etpt-facts` and Q1 checksum via Python script |
 
 ## 4. Where AI-produced material remains
 
-_List each file and function (or document section) that still contains code or
-text an AI tool generated, even after you edited it. If none, say none._
+- `TODO.md`, `src/etpt.py`, `src/transport_etpt.py`, `DESIGN.md`, and `evidence/ANALYSIS.md` were drafted or refined with AI assistance and verified by running `etpt_selfcheck.py`, `etpt_measure.py`, and packet-level checks.
 
-## 5. One thing the AI got wrong — or how you checked it
+## 5. One thing the AI got wrong — or how you caught it
 
-_Describe one answer, suggestion or piece of code that was wrong, misleading or
-did not fit the specification, and how you caught it. If you found nothing wrong,
-say so and describe how you checked (a test you ran, the part of the
-specification you compared it with). If you did not use AI, describe one thing
-you got wrong yourself and how you caught it._
+- In `src/transport_etpt.py`, the pre-connection `SYN` check originally used `flags != etpt.SYN`, which would have rejected a `SYN` segment with reserved flag bits set (violating §3's rule to ignore unknown flag bits on receipt). We caught this by reviewing §3 and §6.1 against the code, updated the check to `(flags & (etpt.SYN | etpt.ACK | etpt.FIN)) != etpt.SYN`, and verified it with a unit test sending `0x80 | SYN`.
