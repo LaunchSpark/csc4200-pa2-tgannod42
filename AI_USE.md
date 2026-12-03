@@ -21,6 +21,9 @@
 | 1 | Lucas Starkey | Break down the ETP-T specification and issues into a checklist | `TODO.md` checklist structure | Kept only items matching the supplied PA2 spec | Cross-checked against `etpt_selfcheck.py` |
 | 2 | Lucas Starkey | Troubleshoot and complete `src/etpt.py` and `src/transport_etpt.py` | Unified `_event` loop, RFC 6298 / Karn's rule, and `SYN` flag masking fix | Fixed `SYN` flag check to ignore reserved bits | Verified with `etpt_selfcheck.py` (30/30) and unit tests |
 | 3 | Lucas Starkey | Draft `DESIGN.md` and `evidence/ANALYSIS.md` from our pcap and CSV | Structured answers and LaTeX/table formatting | Verified all frame headers, checksums, and CSV medians directly | Checked `etpt-facts` and Q1 checksum via Python script |
+| 4 | Trey Gannod (`tgannod42`) | Explain Issue #1 segment codec & RFC 1071 checksum (`src/etpt.py`) | Explanation of `!BBHIIHH` header layout, 16-bit big-endian word summing, carry folding, and `encode` | Implemented `checksum` and `encode` myself without AI-generated PA2 code | Verified `4c3b` checksum on Spec §4 segment and §11 test vectors |
+| 5 | Trey Gannod (`tgannod42`) | Explain §6.1 segment validation order & `Invalid` error handling | Explanation of `"short"` -> `"checksum"` -> `"header"` check sequence in `decode` | Implemented `decode` validation and counters myself | Verified against malformed/corrupted segment checks in `etpt_selfcheck.py` |
+| 6 | Trey Gannod (`tgannod42`) | Explain shared event loop, connection lifecycle (§7), and receiver (§6.2) | Conceptual overview of `_event`, `SYN`/`SYN-ACK`, `FIN` + `LINGER`, and cumulative ACKs | Used for architectural understanding in `DESIGN.md`; teammate implemented `src/transport_etpt.py` | Verified with `etpt_selfcheck.py` (30/30) and loopback capture (`evidence/pa2-capture.pcap`) |
 
 ## 4. Where AI-produced material remains
 
